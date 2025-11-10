@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Велесова ночь: Путешествие в прошлое</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #000;
+            color: #ffcc00;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: linear-gradient(to bottom, #000, #111);
+            font-weight: bold;
+            position: relative;
+        }
+        h1 {
+            color: #ffcc00;
+            text-shadow: 0 0 5px #ffcc00;
+            margin-bottom: 10px;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+        p {
+            margin: 15px 0;
+            font-size: 16px;
+        }
+        .stage {
+            background: #121212;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+            border: 1px solid #ffcc00;
+            position: relative;
+        }
+        .hidden {
+            display: none;
+        }
+        button {
+            background: #6a2c91;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 0;
+            font-size: 16px;
+            width: 100%;
+            max-width: 300px;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            transition: all 0.2s;
+            box-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+        }
+        button:hover {
+            background: #8e44ad;
+            transform: scale(1.05);
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.7);
+        }
+        .decor {
+            font-size: 24px;
+            margin: 10px 0;
+            color: #ffcc00;
+        }
+        .clue {
+            background: #2d2d2d;
+            padding: 10px;
+            border-left: 4px solid #ffcc00;
+            margin: 15px 0;
+            font-style: italic;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+        }
+        .time {
+            color: #ff6666;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .emoji-box {
+            font-size: 28px;
+            margin: 15px 0;
+        }
+        .glitch {
+            animation: glitch 1s infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 0 0 5px #ffcc00; }
+            50% { text-shadow: 0 0 10px #ff6666; }
+            100% { text-shadow: 0 0 5px #ffcc00; }
+        }
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: linear-gradient(to bottom, transparent, transparent 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            z-index: 9999;
+        }
+        .shadow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 9998;
+            pointer-events: none;
+        }
+        .flicker {
+            animation: flicker 2s infinite;
+        }
+        @keyframes flicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        .action-box {
+            background: #222;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ffcc00;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .action-box:hover {
+            background: #333;
+            transform: scale(1.02);
+        }
+        .action-box.used {
+            background: #444;
+            border-color: #ff6666;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="shadow"></div>
+
+    <h1>🌙 Велесова ночь: Путешествие в прошлое</h1>
+    <div class="decor">🌿🕰️🩸</div>
+
+    <div id="intro" class="stage">
+        <p><strong>Ты — внук старой деревенской травницы.</strong></p>
+        <p>На Велесову ночь ты приехал помочь ей собрать травы.</p>
+        <div class="clue">«Не ищи меня. Я ушла… в прошлое. Чтобы спасти тебя. Если хочешь меня найти — войди в лес. Велес откроет тебе путь. Но помни: время не прощает ошибок.»</div>
+        <button onclick="startQuest()">Начать расследование</button>
+    </div>
+
+    <!-- ЭТАП 1: ЗАБРОШЕННЫЙ ДОМ -->
+    <div id="stage1" class="stage hidden">
+        <h2>🕰️ Этап 1: Ключ от прошлого</h2>
+        <p>Ты входишь в лес — и вдруг оказываешься в <strong>**1920-х годах**</strong>.</p>
+        <div class="emoji-box">🕒🌳🕯️</div>
+        <p>Ты стоишь в дверях заброшенного дома. Тут темно. Горит одна свеча. Ты слышишь шаги наверху.</p>
+        <p>В комнате три объекта:</p>
+        <div class="action-box" onclick="chooseAction('box1')">📦 Открыть первый ящик комода</div>
+        <div class="action-box" onclick="chooseAction('box2')">📦 Открыть второй ящик комода</div>
+        <div class="action-box" onclick="chooseAction('box3')">📦 Открыть третий ящик комода</div>
+        <div class="action-box" onclick="chooseAction('mirror')">🪞 Посмотреть в зеркало</div>
+        <div class="action-box" onclick="chooseAction('cupboard')">🗄️ Пойти к шкафу</div>
+        <div class="action-box" onclick="chooseAction('attic')">🪜 Пойти на чердак</div>
+
+        <div id="result" style="margin-top: 20px; font-size: 14px;"></div>
+
+        <button id="nextButton" style="display: none;" onclick="completeStage(1)">Я нашёл ключи — время готово принять меня!</button>
+    </div>
+
+    <!-- ЭТАП 2: ГАДАНИЕ -->
+    <div id="stage2" class="stage hidden">
+        <h2>🕯️ Этап 2: Гадание у предков</h2>
+        <p>Выбери траву — она подскажет, кто похитил бабушку в прошлом:</p>
+        <div class="emoji-box">🍃🔮🧝‍♀️</div>
+        <button onclick="chooseHerb('папоротник')">Папоротник — дух леса (забрал в подземный мир)</button>
+        <button onclick="chooseHerb('мелисса')">Мелисса — любовник (хотел её землю)</button>
+        <button onclick="chooseHerb('ромашка')">Ромашка — колдун (использовал как жертву)</button>
+    </div>
+
+    <!-- ЭТАП 3: ЖЕРТВА -->
+    <div id="stage3" class="stage hidden">
+        <h2>🔪 Этап 3: Жертва Велесу</h2>
+        <p>Положи жертву Велесу — и покажи ему доказательства:</p>
+        <div class="emoji-box">🍞🍯🍎</div>
+        <p>→ Хлеб — символ мира<br>→ Мед — символ правды<br>→ Фрукты — символ жизни</p>
+        <button onclick="completeQuest()">Я принёс жертву — и доказательства. Отпусти её!</button>
+    </div>
+
+    <!-- ФИНАЛЬНЫЙ ВЫБОР -->
+    <div id="finalChoice" class="stage hidden">
+        <h2>💀 Финальный выбор</h2>
+        <p>Ты нашёл бабушку в пещере. Она цела. Перед тобой — колдун. Он молит о пощаде.</p>
+        <p>Что ты сделаешь?</p>
+        <button onclick="chooseEnd('mercy')">🙏 Пощадить колдуна</button>
+        <button onclick="chooseEnd('vengeance')">⚔️ Убить колдуна</button>
+        <button onclick="chooseEnd('sacrifice')">🔥 Пожертвовать собой</button>
+    </div>
+
+    <!-- КОНЦОВКА 1: ПОЩАДА -->
+    <div id="endMercy" class="stage hidden">
+        <h2>🎉 Концовка: Прощение</h2>
+        <p>Ты отпустил колдуна. Он сбежал, но через 50 лет вернулся — и помог тебе.</p>
+        <p>Теперь в твоём доме живёт его дух — он защищает тебя от злых сил.</p>
+        <div class="clue">«Спасибо, внучек. Ты раскрыл правду. И простил. Это дало тебе силу.» — Бабушка</div>
+        <div class="emoji-box">🌙✨🍵</div>
+        <button onclick="restart()">Начать снова</button>
+    </div>
+
+    <!-- КОНЦОВКА 2: МЕСТЬ -->
+    <div id="endVengeance" class="stage hidden">
+        <h2>💀 Концовка: Месть</h2>
+        <p>Ты убил колдуна. Велес одобрил, но забрал тебя в подземный мир.</p>
+        <p>Ты спас бабушку, но сам остался в прошлом — навсегда.</p>
+        <div class="clue">«Ты спас меня, внучек. Но пожертвовал собой. Я буду помнить тебя.» — Бабушка</div>
+        <div class="emoji-box">🌙🔥💀</div>
+        <button onclick="restart()">Начать снова</button>
+    </div>
+
+    <!-- КОНЦОВКА 3: ЖЕРТВА -->
+    <div id="endSacrifice" class="stage hidden">
+        <h2>🕯️ Концовка: Жертва</h2>
+        <p>Ты отдал себя, чтобы спасти бабушку. Велес принял жертву.</p>
+        <p>Ты вернулся в настоящее — но не помнишь, что произошло.</p>
+        <div class="clue">«Ты спас меня, внучек. Но потерял память. Это цена спасения.» — Бабушка</div>
+        <div class="emoji-box">🌙❓🕯️</div>
+        <button onclick="restart()">Начать снова</button>
+    </div>
+
+    <script>
+        let currentStage = 1;
+        let foundMed = false;
+        let foundHorn = false;
+        let foundBirch = false;
+        let hasSpell = false; // Переменная, которая влияет на финал
+
+        function startQuest() {
+            document.getElementById('intro').classList.add('hidden');
+            document.getElementById('stage1').classList.remove('hidden');
+            currentStage = 1;
+            // Включаем звук шагов
+            playSound('https://cdn.freesound.org/previews/314/314126_5195326-lq.mp3');
+        }
+
+        function chooseAction(action) {
+            const resultDiv = document.getElementById('result');
+            const actionBox = document.querySelector(`[onclick="chooseAction('${action}')"]`);
+
+            if (actionBox.classList.contains('used')) {
+                resultDiv.innerHTML = "❌ Ты уже исследовал это.";
+                return;
+            }
+
+            actionBox.classList.add('used');
+
+            switch (action) {
+                case 'box1':
+                    foundMed = true;
+                    resultDiv.innerHTML = "✅ Ты нашёл банку мёда! Символ жизни и связи с предками.";
+                    break;
+                case 'box2':
+                    foundHorn = true;
+                    resultDiv.innerHTML = "✅ Ты нашёл рог! Символ власти Велеса над временем.";
+                    break;
+                case 'box3':
+                    foundBirch = true;
+                    resultDiv.innerHTML = "✅ Ты нашёл ветку берёзы! Символ перехода между мирами.";
+                    break;
+                case 'mirror':
+                    resultDiv.innerHTML = "🪞 Ты посмотрел в зеркало... и увидел тень человека в шапке-ушанке. Он смотрит на тебя. Ты оборачиваешься — никого нет. ❗";
+                    playSound('https://cdn.freesound.org/previews/186/186180_3276004-lq.mp3');
+                    break;
+                case 'cupboard':
+                    hasSpell = true; // Если игрок открыл шкаф — он получает заклинание
+                    resultDiv.innerHTML = "🗄️ В шкафу ты нашёл старую книгу с заклинанием. Ты берёшь её с собой. ❗ Это может повлиять на финал!";
+                    break;
+                case 'attic':
+                    resultDiv.innerHTML = "🪜 Ты поднялся на чердак. Там темно. Ты слышишь шепот: «Велес знает правду...»";
+                    playSound('https://cdn.freesound.org/previews/369/369482_5200800-lq.mp3');
+                    break;
+            }
+
+            // Проверяем, все ли ключи найдены
+            if (foundMed && foundHorn && foundBirch) {
+                document.getElementById('nextButton').style.display = 'block';
+                resultDiv.innerHTML += "<br><br>🎉 Все ключи найдены! Нажми кнопку, чтобы продолжить.";
+            }
+        }
+
+        function completeStage(stage) {
+            if (stage === 1) {
+                document.getElementById('stage1').classList.add('hidden');
+                document.getElementById('stage2').classList.remove('hidden');
+                currentStage = 2;
+                // Включаем звук шепота
+                playSound('https://cdn.freesound.org/previews/186/186180_3276004-lq.mp3');
+            }
+        }
+
+        function chooseHerb(herb) {
+            let message = "";
+            if (herb === "папоротник") {
+                message = "Ты выбрал папоротник! Велес шепчет: «Это дух леса. Он хочет забрать её в подземный мир. Спаси её». 🐐";
+            } else if (herb === "мелисса") {
+                message = "Ты выбрал мелиссу! Велес шепчет: «Она ушла добровольно — но не к любовнику. Кто-то обманул её». 💔";
+            } else if (herb === "ромашка") {
+                message = "Ты выбрал ромашку! Велес шепчет: «Это колдун. Он спрятал её в пещере. Спаси её». 🔪";
+            }
+            alert(message);
+            document.getElementById('stage2').classList.add('hidden');
+            document.getElementById('stage3').classList.remove('hidden');
+            currentStage = 3;
+            // Включаем звук волчьего воя
+            playSound('https://cdn.freesound.org/previews/369/369482_5200800-lq.mp3');
+        }
+
+        function completeQuest() {
+            document.getElementById('stage3').classList.add('hidden');
+            document.getElementById('finalChoice').classList.remove('hidden');
+            currentStage = 4;
+        }
+
+        function chooseEnd(endType) {
+            document.getElementById('finalChoice').classList.add('hidden');
+
+            if (endType === 'mercy') {
+                if (hasSpell) {
+                    // Если у игрока есть заклинание — колдун убивает его
+                    document.getElementById('endVengeance').classList.remove('hidden');
+                    document.getElementById('endVengeance').innerHTML = `
+                        <h2>💀 Концовка: Месть (изменена)</h2>
+                        <p>Ты решил простить колдуна, но он использовал заклинание, которое ты нашёл в шкафу.</p>
+                        <p>Он убил тебя и забрал бабушку. Ты погиб. Это конец.</p>
+                        <div class="clue">«Ты был добр... но это стало твоей погибелью.» — Бабушка</div>
+                        <div class="emoji-box">🌙🔥💀</div>
+                        <button onclick="restart()">Начать снова</button>
+                    `;
+                } else {
+                    // Обычная концовка
+                    document.getElementById('endMercy').classList.remove('hidden');
+                }
+            } else if (endType === 'vengeance') {
+                if (hasSpell) {
+                    // Если у игрока есть заклинание — он побеждает
+                    document.getElementById('endMercy').classList.remove('hidden');
+                    document.getElementById('endMercy').innerHTML = `
+                        <h2>🎉 Концовка: Месть (изменена)</h2>
+                        <p>Ты убил колдуна. Благодаря заклинанию, которое ты нашёл, ты смог остановить его.</p>
+                        <p>Ты спас бабушку и вернулся в настоящее. Велес одобряет твой выбор.</p>
+                        <div class="clue">«Ты спас меня, внучек. И сделал это с умом.» — Бабушка</div>
+                        <div class="emoji-box">🌙✨🍵</div>
+                        <button onclick="restart()">Начать снова</button>
+                    `;
+                } else {
+                    // Обычная концовка
+                    document.getElementById('endVengeance').classList.remove('hidden');
+                }
+            } else if (endType === 'sacrifice') {
+                if (hasSpell) {
+                    // Если у игрока есть заклинание — оно теряет силу, и он спасает бабушку
+                    document.getElementById('endMercy').classList.remove('hidden');
+                    document.getElementById('endMercy').innerHTML = `
+                        <h2>🕯️ Концовка: Жертва (изменена)</h2>
+                        <p>Ты пожертвовал собой, но заклинание, которое ты нашёл, потеряло силу.</p>
+                        <p>Ты спас бабушку и вернулся в настоящее — с памятью о событиях.</p>
+                        <div class="clue">«Ты спас меня, внучек. И сохранил память. Это редкость.» — Бабушка</div>
+                        <div class="emoji-box">🌙✨🕯️</div>
+                        <button onclick="restart()">Начать снова</button>
+                    `;
+                } else {
+                    // Обычная концовка
+                    document.getElementById('endSacrifice').classList.remove('hidden');
+                }
+            }
+        }
+
+        function restart() {
+            document.getElementById('endMercy').classList.add('hidden');
+            document.getElementById('endVengeance').classList.add('hidden');
+            document.getElementById('endSacrifice').classList.add('hidden');
+            document.getElementById('finalChoice').classList.add('hidden');
+            document.getElementById('intro').classList.remove('hidden');
+            currentStage = 1;
+            foundMed = false;
+            foundHorn = false;
+            foundBirch = false;
+            hasSpell = false; // Сбрасываем переменную
+            document.getElementById('result').innerHTML = "";
+            document.querySelectorAll('.action-box').forEach(box => box.classList.remove('used'));
+            document.getElementById('nextButton').style.display = 'none';
+        }
+
+        function playSound(url) {
+            const audio = new Audio(url);
+            audio.volume = 0.3;
+            audio.play().catch(e => console.log("Звук не воспроизведён:", e));
+        }
+
+        // Jump scare через 10 секунд после начала
+        setTimeout(() => {
+            if (currentStage === 1) {
+                document.body.style.backgroundColor = "#ff0000";
+                document.body.style.color = "#ffffff";
+                alert("❗ ТЫ НЕ ОДИН... КТО-ТО СМОТРИТ НА ТЕБЯ С ЗАДНЕЙ ДВЕРИ");
+                document.body.style.backgroundColor = "#000";
+                document.body.style.color = "#ffcc00";
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
